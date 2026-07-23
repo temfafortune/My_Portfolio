@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #f8f4ff;
+  --card: #ffffff;
+  --ink: #241c33;
+  --muted: #625774;
+  --line: #e5d9fb;
+  --accent: #b18cff;
+  --accent-strong: #9f7bff;
+  --accent-soft: rgba(177, 140, 255, 0.18);
+  --glow: rgba(169, 120, 255, 0.45);
+  --haze: rgba(177, 140, 255, 0.22);
+  --haze-strong: rgba(177, 140, 255, 0.32);
+  --wave-band: rgba(181, 146, 255, 0.32);
+  --wave-line: rgba(177, 140, 255, 0.24);
+  --wave-opacity-min: 0.42;
+  --wave-opacity-max: 0.78;
+  --font-body: 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+  --font-display: 'Baskerville', 'Didot', 'Georgia', serif;
+}
+
+.dark {
+  --canvas: #120f1a;
+  --card: #1b1626;
+  --ink: #f4efff;
+  --muted: #b9accd;
+  --line: #2c2340;
+  --accent: #c8afff;
+  --accent-strong: #b592ff;
+  --accent-soft: rgba(181, 146, 255, 0.2);
+  --glow: rgba(182, 146, 255, 0.55);
+  --haze: rgba(181, 146, 255, 0.16);
+  --haze-strong: rgba(181, 146, 255, 0.24);
+  --wave-band: rgba(181, 146, 255, 0.2);
+  --wave-line: rgba(177, 140, 255, 0.14);
+  --wave-opacity-min: 0.25;
+  --wave-opacity-max: 0.55;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply uppercase text-xs tracking-[0.4em] text-muted;
+  }
+
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-line shadow-[0_24px_60px_rgba(35,28,50,0.12)] backdrop-blur;
+    background-color: color-mix(in srgb, var(--card) 86%, transparent);
+  }
+
+  .soft-card {
+    @apply rounded-3xl border border-line bg-card shadow-[0_18px_40px_rgba(32,24,46,0.12)];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm text-muted;
+  }
+
+  .text-glow {
+    text-shadow: 0 12px 24px rgba(176, 138, 255, 0.35);
+  }
+
+  .divider-line {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, var(--accent-strong), transparent);
+    opacity: 0.6;
+  }
+}
+
+@keyframes mesh-drift {
+  0% {
+    background-position: 0% 40%, 90% 20%, 30% 80%;
+  }
+  50% {
+    background-position: 80% 40%, 10% 60%, 80% 20%;
+  }
+  100% {
+    background-position: 0% 40%, 90% 20%, 30% 80%;
+  }
+}
+
+.mesh-backdrop {
+  background-image:
+    radial-gradient(circle at 20% 10%, var(--haze), transparent 55%),
+    radial-gradient(circle at 85% 20%, var(--haze), transparent 50%),
+    radial-gradient(circle at 40% 90%, var(--haze-strong), transparent 55%);
+  animation: mesh-drift 18s ease-in-out infinite;
+}
+
+@keyframes wave-flow {
+  0% {
+    background-position: 0 0, 0 0;
+    opacity: var(--wave-opacity-min);
+  }
+  50% {
+    opacity: var(--wave-opacity-max);
+  }
+  100% {
+    background-position: 180px 120px, -160px 80px;
+    opacity: var(--wave-opacity-min);
+  }
+}
+
+.wave-lines {
+  background-image:
+    linear-gradient(120deg, transparent 40%, var(--wave-band) 60%, transparent 70%),
+    repeating-linear-gradient(
+      180deg,
+      var(--wave-line),
+      var(--wave-line) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  background-size: 320px 240px, 100% 280px;
+  animation: wave-flow 22s linear infinite;
+  mix-blend-mode: multiply;
+}
+
+.dark .wave-lines {
+  mix-blend-mode: screen;
+}
+
+@keyframes float-rise {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-rise {
+  animation: float-rise 8s ease-in-out infinite;
+}
+
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-60%);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(60%);
+    opacity: 0.2;
+  }
+}
+
+.shimmer-slide {
+  animation: shimmer-slide 10s ease-in-out infinite;
+}
